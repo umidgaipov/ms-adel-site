@@ -26,7 +26,7 @@ function openMobileMenu() {
     menuToggle.setAttribute("aria-label", "Закрыть меню");
     mobileMenu.setAttribute("aria-hidden", "false");
     mobileMenu.classList.add("is-open");
-    header.classList.add("is-open");
+    header?.classList.add("is-open");
     document.body.classList.add("menu-open");
 
     const firstFocusable = mobileMenu.querySelector("a, button");
@@ -44,7 +44,7 @@ function closeMobileMenu(returnFocus = true) {
     menuToggle.setAttribute("aria-label", "Открыть меню");
     mobileMenu.setAttribute("aria-hidden", "true");
     mobileMenu.classList.remove("is-open");
-    header.classList.remove("is-open");
+    header?.classList.remove("is-open");
     document.body.classList.remove("menu-open");
 
     if (returnFocus && document.activeElement && mobileMenu.contains(document.activeElement)) {
@@ -211,10 +211,19 @@ function fillMarquees() {
         if (!track) return;
 
         const originalCards = Array.from(track.children).filter((card) => !card.classList.contains("duplicate"));
-        const firstDuplicate = track.querySelector(".duplicate");
-        if (!originalCards.length || !firstDuplicate) return;
-
-        const loopWidth = firstDuplicate.offsetLeft;
+        if (!originalCards.length) return;
+        if (!track.querySelector(".duplicate")) {
+            originalCards.forEach((card) => {
+                const clone = card.cloneNode(true);
+                clone.classList.add("duplicate");
+                clone.setAttribute("aria-hidden", "true");
+                clone.setAttribute("tabindex", "-1");
+                clone.querySelectorAll("a, button, input, select, textarea, [tabindex]").forEach((item) => item.setAttribute("tabindex", "-1"));
+                clone.querySelectorAll("img").forEach((img) => { img.alt = ""; });
+                track.appendChild(clone);
+            });
+        }
+        const loopWidth = track.querySelector(".duplicate").offsetLeft;
         if (loopWidth <= 0) return;
 
         const neededWidth = loopWidth * 2 + marquee.offsetWidth;
@@ -233,6 +242,7 @@ function fillMarquees() {
                 clone.setAttribute("aria-hidden", "true");
                 clone.removeAttribute("aria-label");
                 clone.setAttribute("tabindex", "-1");
+                clone.querySelectorAll("a, button, input, select, textarea, [tabindex]").forEach((item) => item.setAttribute("tabindex", "-1"));
                 clone.querySelectorAll("img").forEach((img) => {
                     img.alt = "";
                 });
@@ -579,7 +589,7 @@ dragAreas.forEach((area) => {
     });
 });
 
-lightbox.addEventListener("click", (event) => {
+lightbox?.addEventListener("click", (event) => {
     if (event.target === lightbox || event.target.classList.contains("lightbox-close")) {
         closeLightbox();
     }

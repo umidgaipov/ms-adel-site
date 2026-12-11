@@ -3,8 +3,10 @@
   "version": "2.0.0",
   "description": "Сайт Ms. Adel — Бьюти-услуги и авторское обучение в Ташкенте",
   "scripts": {
-    "minify:css": "npx csso-cli css/styles.css -o css/styles.min.css",
-    "minify:js": "npx terser js/script.js -o js/script.min.js --compress --mangle",
-    "minify": "npm run minify:css && npm run minify:js"
+    "minify:css": "npx --yes csso-cli@4.0.2 css/styles.css -o css/styles.min.css",
+    "minify:js": "npx --yes terser@5.51.4 js/script.js -o js/script.min.js --compress --mangle && npx --yes terser@5.51.4 js/blog.js -o js/blog.min.js --compress --mangle",
+    "minify": "npm run minify:css && npm run minify:js",
+    "build:blog": "node scripts/build-blog.mjs",
+    "check:blog": "node scripts/check-blog.mjs"
   }
 }
