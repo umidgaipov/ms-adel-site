@@ -71,7 +71,7 @@ for (const file of htmlFiles) {
 }
 const graph = schemas(index); const salon = graph.find(x => x.hasOfferCatalog);
 const offers = salon?.hasOfferCatalog?.itemListElement.flatMap(x => x.itemListElement) || [];
-const rows = [...index.matchAll(/<tr><th scope="row">([\s\S]*?)<\/th><td>([\s\S]*?)<\/td><td>([\s\S]*?)<\/td><\/tr>/g)].map(x => ({ name: clean(x[1]), price: clean(x[3]) }));
+const rows = [...index.matchAll(/<tr>\s*<th scope="row">([\s\S]*?)<\/th>((?:\s*<td>[\s\S]*?<\/td>)+)\s*<\/tr>/g)].map(x => ({ name: clean(x[1]), price: clean([...x[2].matchAll(/<td>([\s\S]*?)<\/td>/g)].at(-1)[1]) }));
 check(offers.length === 43 && rows.length === 43, `Expected 43 price rows/offers; found ${rows.length}/${offers.length}`);
 for (const row of rows) {
   const offer = offers.find(o => o.itemOffered?.name === row.name);

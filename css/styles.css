@@ -2897,8 +2897,10 @@ p:last-child {
 .blog-article {
     padding-block: var(--section-py);
 }
-.blog-hero { max-width: 760px; margin-bottom: 40px; }
-.blog-controls { display: grid; gap: 20px; margin-bottom: 32px; }
+.blog-hero { display: grid; grid-template-columns: 1.2fr 1fr; align-items: end; gap: 40px; margin-bottom: 48px; }
+.blog-hero > p { max-width: 44ch; }
+.blog-hero h1 { margin-bottom: 0; }
+.blog-controls { display: grid; grid-template-columns: minmax(240px, 0.8fr) 1.6fr; align-items: end; gap: 24px; padding-block: 28px; margin-bottom: 20px; border-block: 1px solid var(--color-border-subtle); }
 .blog-filter-chips,
 .blog-filters { display: flex; flex-wrap: wrap; gap: 8px; }
 .blog-filter-btn,
@@ -2922,7 +2924,8 @@ p:last-child {
     outline: 2px solid var(--color-text-primary);
     outline-offset: 3px;
 }
-.blog-search { max-width: 480px; }
+.blog-search { display: grid; gap: 8px; max-width: 480px; }
+.blog-search > span { font-size: 13px; color: var(--color-text-secondary); }
 .blog-search-input {
     width: 100%;
     min-height: 48px;
@@ -2933,9 +2936,8 @@ p:last-child {
     color: var(--color-text-primary);
     font: inherit;
 }
-.blog-results-count { color: var(--color-text-secondary); }
-.blog-grid,
-.blog-preview .blog-grid {
+.blog-results-count { color: var(--color-text-secondary); font-size: 13px; margin-bottom: 24px; }
+.blog-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
@@ -2949,13 +2951,13 @@ p:last-child {
     overflow-wrap: anywhere;
 }
 .blog-card[hidden], .blog-empty[hidden], .blog-controls[hidden] { display: none; }
-.blog-card-image { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-.blog-card-content { padding: 24px; }
+.blog-card-image { display: block; width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform 600ms cubic-bezier(.22, 1, .36, 1); }
+.blog-card-content { display: flex; flex-direction: column; flex: 1; align-items: flex-start; padding: clamp(20px, 2.5vw, 32px); }
 .blog-card-category, .blog-card-meta, .article-meta {
     color: var(--color-text-secondary);
     font-size: 14px;
 }
-.blog-empty { padding: 32px 0; }
+.blog-empty { padding: 48px 24px; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-xl); background: var(--color-surface-card); }
 .article-shell, .blog-article { min-width: 0; }
 .blog-article-header, .article-prose, .blog-article-content { max-width: 760px; }
 .breadcrumbs, .blog-breadcrumbs { margin-bottom: 24px; overflow-wrap: anywhere; }
@@ -2974,7 +2976,7 @@ p:last-child {
 .article-faq, .blog-faq, .related-articles { margin-top: 48px; }
 .article-faq summary, .blog-faq summary { min-height: 44px; padding-block: 12px; cursor: pointer; }
 @media (max-width: 768px) {
-    .blog-grid, .blog-preview .blog-grid { grid-template-columns: 1fr; }
+    .blog-grid { grid-template-columns: 1fr; }
     .blog-preview, .blog-page, .article-shell, .blog-article { padding-block: var(--section-py-mobile); }
 }
 
@@ -2993,3 +2995,121 @@ body.blog-body main { padding-top: var(--header-height, 76px); }
     overflow-wrap: anywhere;
 }
 .article-author { color: var(--color-text-secondary); }
+
+/* Services, open pricing and the journal share the Soft Premium rhythm. */
+.services-tabs-section .section-heading { margin-inline: 0; text-align: left; }
+.services-tabs-section .section-heading > p:not(.eyebrow) { margin-inline: 0; max-width: 52ch; }
+.services-tabs-section .tabs-nav-wrapper { justify-content: flex-start; }
+.services-tabs-section .service-lead h3 { font-size: clamp(26px, 3vw, 36px); line-height: 1.2; margin-bottom: 20px; }
+.services-tabs-section .service-subcard { background: var(--color-surface-white); box-shadow: none; }
+.services-tabs-section .service-subcard:hover { transform: none; box-shadow: none; }
+.services-tabs-section .service-subcard-featured { background: var(--color-bg-secondary); border-color: var(--color-accent-hover); }
+.services-tabs-section .service-subcard-header { flex-wrap: wrap; row-gap: 12px; }
+.services-tabs-section .service-benefits-box { background: var(--color-surface-card); box-shadow: none; }
+.services-tabs-section .service-cta-card { border-color: var(--color-border-subtle); }
+
+.price-section { background: var(--color-surface-card); }
+.price-layout { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
+.price-intro { position: sticky; top: calc(var(--header-height) + 32px); }
+.price-intro h2 { font-size: clamp(30px, 3.5vw, 44px); line-height: 1.15; }
+.price-intro > p { max-width: 42ch; }
+.price-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 28px; }
+.price-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 16px; border: 1px solid var(--color-border); border-radius: var(--radius-full); font-size: 13px; background: var(--color-bg-primary); }
+.price-nav a:hover { background: var(--color-bg-secondary); }
+.price-nav a:focus-visible, .price-table-wrap:focus-visible { outline: 2px solid var(--color-text-primary); outline-offset: 4px; }
+.price-intro .price-note { margin-top: 20px; font-size: 12px; line-height: 1.65; }
+.price-groups { display: grid; gap: 24px; min-width: 0; }
+.price-group { overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-xl); background: var(--color-bg-primary); scroll-margin-top: calc(var(--header-height) + 24px); }
+.price-group-heading { display: flex; align-items: flex-start; gap: 18px; padding: 28px 28px 20px; }
+.price-group-number { display: inline-flex; justify-content: center; align-items: center; flex-shrink: 0; width: 44px; height: 44px; border: 1px solid var(--color-border); border-radius: var(--radius-full); color: var(--color-text-secondary); font-size: 12px; font-variant-numeric: tabular-nums; }
+.price-group-heading h3 { font-size: clamp(22px, 2.2vw, 28px); margin-bottom: 8px; }
+.price-group-heading p { max-width: 42ch; font-size: 14px; }
+.price-table-wrap { padding: 0 28px 12px; }
+.price-table { min-width: 0; }
+.price-table thead th { font-size: 11px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.12em; color: var(--color-text-secondary); padding: 14px 0; }
+.price-table tbody th { font-size: 14px; font-weight: 400; padding: 16px 18px 16px 0; overflow-wrap: anywhere; }
+.price-table td { padding: 16px 0; text-align: right; font-size: 14px; font-weight: 600; white-space: nowrap; color: var(--color-text-primary); }
+.price-table thead th:last-child { text-align: right; }
+.price-table tbody tr:last-child > * { border-bottom: 0; }
+.price-table tbody tr:hover { background: var(--color-surface-white); }
+.price-detail { display: block; max-width: 22ch; margin-top: 4px; white-space: normal; font-size: 11px; font-weight: 400; color: var(--color-text-secondary); }
+
+.blog-section-heading { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: end; margin-bottom: 40px; }
+.blog-section-heading h2 { margin-bottom: 0; }
+.blog-section-aside { max-width: 40ch; justify-self: end; }
+.blog-section-aside .button { margin-top: 8px; }
+.blog-card { transition: border-color 250ms ease; }
+.blog-card:hover { border-color: var(--color-accent-hover); }
+.blog-card-link { display: flex; flex-direction: column; height: 100%; color: inherit; }
+.blog-card-link:focus-visible { outline: 2px solid var(--color-text-primary); outline-offset: -4px; border-radius: inherit; }
+.blog-card-media { overflow: hidden; background: var(--color-surface-card); aspect-ratio: 3 / 2; }
+.blog-card-category { display: inline-flex; padding: 6px 12px; margin-bottom: 20px; border-radius: var(--radius-full); background: var(--color-bg-secondary); color: var(--color-text-primary); font-size: 11px; line-height: 1.4; }
+.blog-card-title { font-size: clamp(21px, 2.1vw, 26px); line-height: 1.25; letter-spacing: -0.025em; margin-bottom: 14px; }
+.blog-card-content > p { font-size: 14px; line-height: 1.65; max-width: 48ch; }
+.blog-card-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; width: 100%; margin-top: auto; padding-top: 20px; }
+.blog-card-action { display: inline-flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 44px; font-size: 13px; font-weight: 600; color: var(--color-text-primary); }
+.blog-card-content > .blog-card-action { margin-top: auto; padding-top: 12px; }
+.blog-card-action svg { flex-shrink: 0; }
+.blog-card-meta { font-size: 12px; }
+.blog-grid--preview { grid-template-columns: 1.15fr 1fr; }
+.blog-grid--preview > .blog-card:first-child { grid-row: span 2; }
+.blog-grid--preview > .blog-card:first-child .blog-card-title { font-size: clamp(25px, 2.8vw, 34px); }
+.blog-grid--preview > .blog-card:not(:first-child) .blog-card-link { display: grid; grid-template-columns: minmax(120px, 0.7fr) minmax(0, 1fr); }
+.blog-grid--preview > .blog-card:not(:first-child) .blog-card-media { height: 100%; aspect-ratio: auto; }
+.blog-grid--preview > .blog-card:not(:first-child) .blog-card-category { margin-bottom: 14px; }
+.blog-grid--preview > .blog-card:not(:first-child) .blog-card-title { font-size: 22px; }
+.blog-filters { align-items: center; gap: 8px; }
+.blog-filter-btn { font: inherit; font-size: 13px; }
+.blog-filter-btn:hover, .blog-reset:hover { border-color: var(--color-text-primary); }
+.article-tldr, .article-toc, .article-faq, .article-author, .article-cta { max-width: 860px; }
+.article-tldr { background: var(--color-bg-secondary); }
+.article-toc { background: var(--color-bg-primary); }
+.article-prose h2 { font-size: clamp(25px, 3vw, 34px); line-height: 1.25; }
+.article-faq h3 { font-size: 21px; margin-top: 28px; }
+.article-author { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--color-border-subtle); }
+.article-author h2 { font-size: 22px; }
+.article-tldr li, .article-toc li { margin-block: 10px; line-height: 1.65; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .blog-card-link:hover .blog-card-image { transform: scale(1.025); }
+}
+@media (min-width: 981px) {
+    .blog-grid--catalog > .blog-card:first-child { grid-column: span 2; }
+    .blog-grid--catalog > .blog-card:first-child .blog-card-link { display: grid; grid-template-columns: 1fr 1fr; }
+    .blog-grid--catalog > .blog-card:first-child .blog-card-media { height: 100%; aspect-ratio: auto; }
+    .blog-grid--catalog > .blog-card:first-child .blog-card-title { font-size: 30px; }
+}
+@media (max-width: 1100px) {
+    .blog-controls { grid-template-columns: 1fr; }
+    .blog-grid--preview > .blog-card:not(:first-child) .blog-card-link { grid-template-columns: minmax(100px, 0.55fr) minmax(0, 1fr); }
+    .blog-grid--preview .blog-card-content { padding: 22px; }
+}
+@media (max-width: 980px) {
+    .price-layout { grid-template-columns: 1fr; }
+    .price-intro { position: static; }
+    .price-intro h2 br { display: none; }
+    .price-intro > p { max-width: 56ch; }
+    .blog-grid--catalog, .related-articles .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .blog-grid--preview { grid-template-columns: 1fr 1fr; }
+    .blog-grid--preview > .blog-card:first-child { grid-column: 1 / -1; grid-row: auto; }
+    .blog-grid--preview > .blog-card:first-child .blog-card-link { display: grid; grid-template-columns: 1fr 1fr; }
+    .blog-grid--preview > .blog-card:first-child .blog-card-media { height: 100%; aspect-ratio: auto; }
+    .blog-grid--preview > .blog-card:not(:first-child) .blog-card-link { display: flex; }
+    .blog-grid--preview > .blog-card:not(:first-child) .blog-card-media { height: auto; aspect-ratio: 3 / 2; }
+}
+@media (max-width: 600px) {
+    .blog-section-heading, .blog-hero { grid-template-columns: 1fr; gap: 20px; margin-bottom: 32px; }
+    .blog-section-aside { justify-self: start; }
+    .blog-section-heading h2 br { display: none; }
+    .blog-grid--preview, .blog-grid--catalog, .related-articles .blog-grid { grid-template-columns: 1fr; gap: 20px; }
+    .blog-grid--preview > .blog-card:first-child .blog-card-link { display: flex; }
+    .blog-grid--preview > .blog-card:first-child .blog-card-media { height: auto; aspect-ratio: 3 / 2; }
+    .blog-grid--preview .blog-card-content { padding: 24px; }
+    .price-group-heading { padding: 24px 20px 16px; gap: 14px; }
+    .price-table-wrap { padding-inline: 20px; }
+    .price-table tbody th, .price-table td { font-size: 13px; }
+    .price-group-number { width: 36px; height: 36px; }
+    .price-nav { margin-block: 24px; }
+    .blog-controls { padding-block: 24px; }
+    .services-tabs-section .service-subcard { padding: 22px; }
+}
