@@ -19,4 +19,4 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
-Sitemap: https://ms-adel.uz/sitemap.xml
+Sitemap: https://www.ms-adel.uz/sitemap.xml

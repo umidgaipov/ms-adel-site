@@ -5,7 +5,7 @@
     {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "ms-adel-site.vercel.app" }],
-      "destination": "https://ms-adel.uz/:path*",
+      "destination": "https://www.ms-adel.uz/:path*",
       "statusCode": 301
     }
   ],

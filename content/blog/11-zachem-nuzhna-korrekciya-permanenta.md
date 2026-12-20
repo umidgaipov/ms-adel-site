@@ -4,7 +4,7 @@ description: Когда обсуждают коррекцию перманент
 slug: zachem-nuzhna-korrekciya-permanenta
 category: permanent
 datePublished: 2026-12-11
-dateModified: 2026-12-11
+dateModified: 2026-12-20
 readTime: 9 мин
 cover: /assets/images/blog/11-cover.webp
 coverAlt: Ровно выстроенные керамические плитки, металлическая линейка и флакон пигмента
@@ -74,4 +74,4 @@ faq: [{"question": "Коррекция обязательна?", "answer": "Не
 
 Ms. Adel принимает в салоне The Glow Up по адресу Ташкент, Сергели-8, дом 21С, ориентир — ресторан Jiz-Biz. Перед поездкой уточните маршрут, свободное время и выбранную услугу. Посмотреть услуги и цены можно в разделе [услуг](/#services), адрес и ориентиры — на странице [локации](/#location). Если вам интересна профессиональная сторона бьюти-сферы, загляните в раздел [обучения](/#training), программы которого посвящены ламинированию и наращиванию ресниц.
 
-Смежные темы: [коррекция перманента](/blog/zachem-nuzhna-korrekciya-permanenta/) и [уход за перманентом на солнце в Ташкенте](/blog/uhod-za-permanentom-solnce-tashkent/). Чтобы уточнить детали и записаться, [напишите Адели в Telegram](https://t.me/MisssAdel).
+Смежная тема: [уход за перманентом на солнце в Ташкенте](/blog/uhod-za-permanentom-solnce-tashkent/). Чтобы уточнить детали и записаться, [напишите Адели в Telegram](https://t.me/MisssAdel).

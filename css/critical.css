@@ -22,7 +22,7 @@
     --porcelain: #FBF8F4;
     --ink-soft: var(--color-text-secondary);
 
-    --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
     --radius-sm: 8px;
@@ -92,7 +92,7 @@ body.modal-open {
 
 .skip-link:focus-visible {
     top: 16px;
-    outline: 2px solid var(--color-accent-hover);
+    outline: 2px solid var(--color-text-primary);
     outline-offset: 3px;
 }
 
@@ -191,6 +191,8 @@ p:last-child {
     align-items: center;
     justify-content: center;
     gap: 10px;
+    max-width: 100%;
+    min-width: 0;
     min-height: 56px;
     padding: 16px 32px;
     border: 1px solid transparent;
@@ -202,7 +204,8 @@ p:last-child {
     line-height: 1.2;
     text-align: center;
     text-transform: uppercase;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
     text-decoration: none;
     cursor: pointer;
     user-select: none;
@@ -318,6 +321,7 @@ p:last-child {
     color: var(--color-text-primary);
     display: inline-flex;
     align-items: center;
+    min-height: 44px;
     gap: 12px;
     white-space: nowrap;
     flex-shrink: 0;
@@ -347,16 +351,21 @@ p:last-child {
 .nav {
     display: flex;
     align-items: center;
-    gap: clamp(8px, 1.3vw, 20px);
+    gap: clamp(8px, 0.9vw, 12px);
     flex-wrap: nowrap;
 }
 
 .nav a {
     position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
     font-family: var(--font-heading);
-    font-size: clamp(11.5px, 0.9vw, 13px);
+    font-size: clamp(11.5px, 0.85vw, 12px);
     font-weight: 600;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--color-text-secondary);
     padding: 6px 2px;
@@ -368,7 +377,7 @@ p:last-child {
 .nav a::after {
     content: '';
     position: absolute;
-    bottom: 0;
+    bottom: 8px;
     left: 0;
     width: 0%;
     height: 2px;
@@ -398,6 +407,7 @@ p:last-child {
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
+    white-space: nowrap;
 }
 
 .menu-toggle {
@@ -572,16 +582,56 @@ p:last-child {
     flex-shrink: 0;
 }
 
-@media (max-width: 980px) {
-    .nav,
-    .header-cta {
-        display: none;
+html:not(.js-ready) .menu-toggle {
+    display: none;
+}
+
+@media (max-width: 1280px) {
+    html:not(.js-ready) .site-header {
+        position: static;
+        height: auto;
+        min-height: var(--header-height, 76px);
     }
 
-    .menu-toggle {
+    html:not(.js-ready) .header-inner {
+        flex-wrap: wrap;
+        gap: 10px 16px;
+        padding-block: 10px;
+    }
+
+    html:not(.js-ready) .nav {
+        display: flex;
+        flex-wrap: wrap;
+        order: 3;
+        width: 100%;
+        gap: 4px 12px;
+    }
+
+    html:not(.js-ready) .nav a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+
+    html:not(.js-ready) .header-cta {
         display: inline-flex;
     }
 
+    html:not(.js-ready) .hero {
+        margin-top: 0;
+    }
+
+    html.js-ready .nav,
+    html.js-ready .header-cta {
+        display: none;
+    }
+
+    html.js-ready .menu-toggle {
+        display: inline-flex;
+    }
+}
+
+@media (max-width: 980px) {
     .hero {
         flex-direction: column;
         height: auto;
@@ -620,8 +670,16 @@ p:last-child {
 }
 
 @media (max-width: 680px) {
-    .brand { font-size: 22px; }
+    .brand { font-size: 22px; gap: 10px; }
+    .brand-avatar { width: 32px; height: 32px; }
     .hero-actions { flex-direction: column; }
     .hero-btn-cta, .button, .btn { width: 100%; }
     .hero-note { justify-content: center; text-align: center; }
+}
+
+@media (max-width: 600px) {
+    .btn, .button, .hero-btn-cta {
+        padding-inline: 16px;
+        letter-spacing: 0.04em;
+    }
 }
