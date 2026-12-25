@@ -1255,14 +1255,10 @@ p:last-child {
 
 .bento-desc {
     font-family: var(--font-body);
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.5;
     color: var(--color-text-secondary);
     margin: 0;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
 }
 
 /* -------------------------------------------------------------
@@ -2177,9 +2173,13 @@ html:not(.js-ready) .reviews-marquee {
     border-color: var(--color-accent-hover);
 }
 
-.service-subcard-dark .service-subcard-num,
-.service-subcard-dark .service-subcard-tag {
+.service-subcard-dark .service-subcard-num {
     background: rgba(255, 255, 255, 0.14);
+    color: var(--color-bg-secondary);
+}
+
+.service-subcard-dark .service-subcard-tag {
+    background: rgba(0, 0, 0, 0.25);
     color: var(--color-bg-secondary);
 }
 
@@ -2592,16 +2592,11 @@ html:not(.js-ready) .reviews-marquee {
     font-size: 12px;
 }
 
-.map-button-yandex {
-    background: linear-gradient(135deg, #e02b20 0%, #d71920 100%);
-    color: #FFFFFF;
-    border: 0;
-}
-
+.map-button-yandex,
 .map-button-google {
-    background: linear-gradient(135deg, #1967d2 0%, #188038 100%);
-    color: #FFFFFF;
-    border: 0;
+    background: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-text-primary);
 }
 
 /* -------------------------------------------------------------
@@ -2951,24 +2946,24 @@ html:not(.js-ready) .reviews-marquee {
     .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-html:not(.js-ready) .menu-toggle {
+html:not(.js) .menu-toggle {
     display: none;
 }
 
 @media (max-width: 1280px) {
-    html:not(.js-ready) .site-header {
+    html:not(.js) .site-header {
         position: static;
         height: auto;
         min-height: var(--header-height, 76px);
     }
 
-    html:not(.js-ready) .header-inner {
+    html:not(.js) .header-inner {
         flex-wrap: wrap;
         gap: 10px 16px;
         padding-block: 10px;
     }
 
-    html:not(.js-ready) .nav {
+    html:not(.js) .nav {
         display: flex;
         flex-wrap: wrap;
         order: 3;
@@ -2976,30 +2971,29 @@ html:not(.js-ready) .menu-toggle {
         gap: 4px 12px;
     }
 
-    html:not(.js-ready) .nav a {
+    html:not(.js) .nav a {
         display: inline-flex;
         align-items: center;
         min-height: 44px;
     }
 
-    html:not(.js-ready) .header-cta {
+    html:not(.js) .header-cta {
         display: inline-flex;
     }
 
-    html:not(.js-ready) .hero {
+    html:not(.js) .hero {
         margin-top: 0;
     }
 
-    html:not(.js-ready) body.blog-body main {
+    html:not(.js) body.blog-body main {
         padding-top: 0;
     }
 
-    html.js-ready .nav,
-    html.js-ready .header-cta {
+    html.js .nav {
         display: none;
     }
 
-    html.js-ready .menu-toggle {
+    html.js .menu-toggle {
         display: inline-flex;
     }
 }
@@ -3076,18 +3070,25 @@ html:not(.js-ready) .menu-toggle {
     }
 
     .location-map-column {
+        order: -1;
         padding-top: 0;
+    }
+}
+
+@media (min-width: 769px) {
+    .location-photo-large + .location-photo-small:last-child {
+        grid-row: 1 / span 2;
     }
 }
 
 @media (max-width: 768px) {
     .hero-media {
-        height: 48vh;
-        min-height: 300px;
+        height: 34vh;
+        min-height: 220px;
     }
 
     .hero-copy {
-        padding: 32px 20px 52px;
+        padding: 20px 20px 40px;
     }
 
     .grid-12,
@@ -3121,6 +3122,7 @@ html:not(.js-ready) .menu-toggle {
 @media (max-width: 680px) {
     .brand { font-size: 22px; gap: 10px; }
     .brand-avatar { width: 32px; height: 32px; }
+    .header-cta.button { width: auto; padding-inline: 14px; letter-spacing: 0.02em; }
     .tabs-nav-wrapper {
         justify-content: center;
         overflow-x: auto;
@@ -3434,7 +3436,14 @@ body.blog-body main { padding-top: var(--header-height, 76px); }
 .price-table thead th:last-child { text-align: right; }
 .price-table tbody tr:last-child > * { border-bottom: 0; }
 .price-table tbody tr:hover { background: var(--color-surface-white); }
-.price-detail { display: block; max-width: 24ch; margin-top: 4px; white-space: normal; font-size: 12px; font-weight: 400; color: var(--color-text-secondary); overflow-wrap: break-word; }
+.price-detail { display: block; max-width: 24ch; margin: 4px 0 0 auto; white-space: normal; font-size: 12px; font-weight: 400; color: var(--color-text-secondary); overflow-wrap: break-word; }
+.price-zone { border-bottom: 1px solid var(--color-border-subtle); }
+.price-zone:last-child { border-bottom: 0; }
+.price-zone summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; font-size: 16px; font-weight: 600; color: var(--color-text-primary); cursor: pointer; list-style: none; }
+.price-zone summary::-webkit-details-marker { display: none; }
+.price-zone summary::after { content: "+"; font-size: 22px; font-weight: 400; }
+.price-zone[open] summary::after { content: "−"; }
+.price-zone summary:focus-visible { outline: 2px solid var(--color-text-primary); outline-offset: 2px; }
 .price-group-footer { display: flex; justify-content: flex-start; padding: 12px 28px 24px; border-top: 1px solid var(--color-border-subtle); }
 .price-group-cta { min-height: 48px; padding: 12px 24px; border-color: var(--color-text-primary); color: var(--color-text-primary); background-color: transparent; }
 .price-group-cta:hover { background-color: var(--color-text-primary); border-color: var(--color-text-primary); color: var(--color-bg-primary); }
@@ -3541,6 +3550,7 @@ body.blog-body main { padding-top: var(--header-height, 76px); }
     .blog-controls { padding-block: 24px; }
     .services-tabs-section .service-subcard { padding: 22px; }
 }
+.article-table-wrap th, .article-table-wrap td { overflow-wrap: break-word; }
 @media (max-width: 520px) {
     .article-table-wrap {
         position: relative;

@@ -582,24 +582,24 @@ p:last-child {
     flex-shrink: 0;
 }
 
-html:not(.js-ready) .menu-toggle {
+html:not(.js) .menu-toggle {
     display: none;
 }
 
 @media (max-width: 1280px) {
-    html:not(.js-ready) .site-header {
+    html:not(.js) .site-header {
         position: static;
         height: auto;
         min-height: var(--header-height, 76px);
     }
 
-    html:not(.js-ready) .header-inner {
+    html:not(.js) .header-inner {
         flex-wrap: wrap;
         gap: 10px 16px;
         padding-block: 10px;
     }
 
-    html:not(.js-ready) .nav {
+    html:not(.js) .nav {
         display: flex;
         flex-wrap: wrap;
         order: 3;
@@ -607,26 +607,25 @@ html:not(.js-ready) .menu-toggle {
         gap: 4px 12px;
     }
 
-    html:not(.js-ready) .nav a {
+    html:not(.js) .nav a {
         display: inline-flex;
         align-items: center;
         min-height: 44px;
     }
 
-    html:not(.js-ready) .header-cta {
+    html:not(.js) .header-cta {
         display: inline-flex;
     }
 
-    html:not(.js-ready) .hero {
+    html:not(.js) .hero {
         margin-top: 0;
     }
 
-    html.js-ready .nav,
-    html.js-ready .header-cta {
+    html.js .nav {
         display: none;
     }
 
-    html.js-ready .menu-toggle {
+    html.js .menu-toggle {
         display: inline-flex;
     }
 }
@@ -656,12 +655,12 @@ html:not(.js-ready) .menu-toggle {
 
 @media (max-width: 768px) {
     .hero-media {
-        height: 48vh;
-        min-height: 300px;
+        height: 34vh;
+        min-height: 220px;
     }
 
     .hero-copy {
-        padding: 32px 20px 52px;
+        padding: 20px 20px 40px;
     }
 
     .section {
@@ -672,6 +671,7 @@ html:not(.js-ready) .menu-toggle {
 @media (max-width: 680px) {
     .brand { font-size: 22px; gap: 10px; }
     .brand-avatar { width: 32px; height: 32px; }
+    .header-cta.button { width: auto; padding-inline: 14px; letter-spacing: 0.02em; }
     .hero-actions { flex-direction: column; }
     .hero-btn-cta, .button, .btn { width: 100%; }
     .hero-note { justify-content: center; text-align: center; }

@@ -1188,7 +1188,7 @@ function runChecks() {
       focus() { this.focused = true; },
     };
   }
-  const cards = [elem({ category: 'lashes' }, 'Ламинация ресниц'), elem({ category: 'laser' }, 'Лазер')];
+  const cards = [elem({ category: 'lashes' }, 'Ламинация ресниц: объём и растушёвка'), elem({ category: 'laser' }, 'Лазер')];
   const buttons = ['all', 'lashes', 'laser'].map(category => elem({ category }));
   const search = elem();
   const empty = elem();
@@ -1216,6 +1216,9 @@ function runChecks() {
     assert.equal(cards[0].hidden, false);
     assert.equal(cards[1].hidden, true);
     assert.match(location.href, /category=lashes/);
+    search.value = 'растушевка объем';
+    search.handlers.input();
+    assert.equal(cards[0].hidden, false);
     search.value = 'нет совпадений';
     search.handlers.input();
     assert.equal(empty.hidden, false);

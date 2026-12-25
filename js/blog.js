@@ -15,13 +15,15 @@
     };
     let category = categoryFromUrl();
     let timer;
+    const normalize = (value) => value.toLocaleLowerCase('ru').replaceAll('ё', 'е');
 
     function render() {
-        const query = search.value.trim().toLocaleLowerCase('ru');
+        const words = normalize(search.value).split(/\s+/).filter(Boolean);
         let visible = 0;
         cards.forEach((card) => {
+            const text = normalize(card.textContent);
             const match = (category === 'all' || card.dataset.category === category)
-                && card.textContent.toLocaleLowerCase('ru').includes(query);
+                && words.every((word) => text.includes(word));
             card.hidden = !match;
             if (match) visible += 1;
         });
