@@ -57,6 +57,7 @@ html {
 
 body {
     margin: 0;
+    display: flow-root;
     min-height: 100vh;
     font-family: var(--font-body);
     font-size: 16px;
@@ -683,3 +684,11 @@ html:not(.js) .menu-toggle {
         letter-spacing: 0.04em;
     }
 }
+
+@media (max-width: 340px) {
+    .header-inner { padding-inline: 12px; gap: 8px; }
+    .brand { gap: 8px; }
+    .header-actions { gap: 8px; }
+    .header-cta.button { padding-inline: 10px; }
+}
+
